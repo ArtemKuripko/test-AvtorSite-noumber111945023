@@ -1,0 +1,855 @@
+<!DOCTYPE html> 
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://i.ibb.co/nNrs0V0C/image.png" type="image/png" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/nNrs0V0C/image.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Открытка-сайт" />
+  <meta property="og:description" content="Масштабный чёрно-белый проект с анимацией и историей на трёх страницах." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://artemkuripko.github.io/test-AvtorSite-noumber111945023/" />
+  <meta property="og:image" content="https://i.ibb.co/nNrs0V0C/image.png" />
+
+  <title>Открытка-сайт, лучшая идея поздравления!</title>
+
+  <!-- Google Fonts: Great Vibes и Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #fff;
+  color: #000;
+  text-align: center;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Шапка */
+header {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+  z-index: 1000;
+  gap: 20px;
+  min-height: 60px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.4rem;
+  position: relative;
+}
+
+header .active-label {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.4rem;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1101;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  header .active-label {
+    display: block;
+  }
+}
+
+header nav.desktop {
+  display: flex;
+  gap: 40px;
+}
+
+header nav.desktop a {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 2.4rem;
+  font-family: 'Great Vibes', cursive;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  padding: 8px 0;
+  border-bottom: 3px solid transparent;
+}
+
+header nav.desktop a.active,
+header nav.desktop a:hover {
+  color: #f39c12;
+  font-weight: 900;
+  border-bottom: 3px solid #f39c12;
+}
+
+header img {
+  height: 40px;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+}
+
+.burger {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+  z-index: 1100;
+  gap: 5px;
+}
+
+.burger div {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: background 0.3s ease;
+}
+
+.burger:hover div {
+  background: #ccc;
+}
+
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+  nav.desktop {
+    display: none;
+  }
+  header img {
+    position: static;
+    transform: none;
+    margin-left: 20px;
+  }
+}
+
+/* Мобильное меню */
+nav.mobile {
+  padding-top: 80px;
+  opacity: 0;
+  pointer-events: none;
+  transition: right 0.3s ease, opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  box-sizing: border-box;
+  z-index: 1100;
+  border-radius: 0 0 0 12px;
+  overflow-y: auto;
+}
+
+body.menu-open::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1050;
+  pointer-events: auto;
+}
+
+nav.mobile.showMenu {
+  right: 0;
+  opacity: 1;
+  pointer-events: auto;
+  box-shadow: none;
+}
+
+nav.mobile a {
+  border-top: none;
+  padding: 20px 20px;
+  font-weight: 600;
+  font-size: 22px;
+  color: #fff;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+nav.mobile a:hover {
+  background: none;
+  color: #fff;
+}
+
+nav.mobile a.active {
+  color: #999 !important;
+  background: none !important;
+  pointer-events: none;
+  cursor: default;
+  font-weight: 600;
+}
+
+header nav.desktop a.active,
+header nav.desktop a:hover {
+  color: #fff;
+  font-weight: 900;
+  border-bottom: 3px solid #fff;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Основной контент */
+main {
+  padding: 100px 20px 40px;
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+}
+
+.block {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+  margin-bottom: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.block.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Первый блок */
+.split-horizontal {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  height: 520px;
+  max-width: 100vw;
+}
+
+.split-horizontal .image {
+  flex: 0 0 42%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.split-horizontal .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.split-horizontal .text {
+  flex: 1;
+  text-align: left;
+  font-family: 'Great Vibes', cursive;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 30px;
+  max-width: 55%;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  user-select: none;
+}
+
+.split-horizontal .text h2 {
+  font-size: 5.8rem;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.split-horizontal .text p {
+  display: none;
+}
+
+/* Второй блок */
+.split-mirror {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+
+.split-mirror .image {
+  flex: 1;
+  height: 250px;
+  border-radius: 8px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.split-mirror .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.split-mirror .text {
+  flex: 1;
+  text-align: left;
+  font-size: 18px;
+  font-family: 'Montserrat', sans-serif;
+  color: #333;
+}
+
+/* Третий блок с фоном */
+.bg-image {
+  position: relative;
+  height: 300px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  user-select: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bg-image::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('https://avatars.mds.yandex.net/get-ydo/4012172/2a0000017be0cac9fe64a7e5d9488d26f434/diploma') center/cover no-repeat;
+  filter: brightness(0.5);
+  z-index: 0;
+}
+
+.bg-image .overlay-text {
+  position: relative;
+  background: rgba(0,0,0,0.5);
+  padding: 20px 40px;
+  border-radius: 10px;
+  z-index: 1;
+  font-size: 22px;
+  max-width: 80%;
+  margin: 0 auto;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Карточки с работами */
+.cards-row {
+  position: relative;
+  height: 400px;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  flex: 0 0 280px;
+  /* Показываем по умолчанию, а не display:none */
+  /* Убираем display:none и opacity:0 для ПК */
+  flex-direction: column;
+  background: #eee;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  cursor: default;
+  font-family: 'Montserrat', sans-serif;
+  color: #333;
+  max-height: 400px;
+  box-sizing: border-box;
+  transition: opacity 0.5s ease;
+  position: relative; /* чтоб по центру без абсолютного позиционирования */
+  opacity: 1;
+  display: flex;
+  pointer-events: auto;
+  transform: none;
+  left: auto;
+  top: auto;
+}
+
+.card.active {
+  /* на ПК уже активная карточка видна */
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Пятый блок с призывом */
+.centered-box {
+  border: 2px solid #000;
+  padding: 30px 40px;
+  max-width: 500px;
+  margin: 40px auto 40px auto;
+  text-align: center;
+  font-size: 20px;
+  border-radius: 12px;
+  user-select: none;
+  font-family: 'Montserrat', sans-serif;
+  color: #222;
+}
+
+.centered-box h2 {
+  margin-bottom: 20px;
+}
+
+.centered-box button {
+  padding: 10px 25px;
+  font-size: 16px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.centered-box button:hover {
+  background: #444;
+}
+
+/* Анимированная бесконечная лента */
+.mobius-slider-container {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  height: 320px;
+  margin: 40px auto 80px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  user-select: none;
+}
+
+.mobius-slider-track {
+  display: flex;
+  width: calc(8 * 330px);
+  animation: scrollLeft 32s linear infinite;
+}
+
+.mobius-slider-track.paused {
+  animation-play-state: paused;
+}
+
+.mobius-slider-item {
+  flex: 0 0 320px;
+  height: 300px;
+  margin-right: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: #f5f5f5;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.mobius-slider-item.hidden {
+  opacity: 0;
+}
+
+.mobius-slider-item img {
+  width: 320px;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-330px * 4));
+  }
+}
+
+/* Кнопки листания карточек */
+/* Убираем показ стрелок на ПК */
+.mobius-btn-prev,
+.mobius-btn-next {
+  display: none; /* спрятать стрелки на ПК */
+}
+
+/* --------- Адаптив --------- */
+@media (max-width: 768px) {
+  nav.desktop {
+    display: none !important;
+  }
+  .burger {
+    display: flex !important;
+  }
+
+  main {
+    padding: 80px 15px 20px;
+  }
+
+  .block {
+    margin-bottom: 20px !important;
+  }
+
+  .split-horizontal {
+    flex-direction: row;
+    height: auto;
+    max-width: 100%;
+    padding: 0 10px;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  .split-horizontal .image {
+    flex: 0 0 40%;
+    height: 160px;
+    border-radius: 12px;
+  }
+  .split-horizontal .text {
+    flex: 1;
+    max-width: 55%;
+    padding: 0 10px;
+    text-align: left;
+  }
+  .split-horizontal .text h2 {
+    font-size: 2rem;
+  }
+
+  .split-mirror,
+  .cards-row {
+    flex-direction: column;
+  }
+  .split-mirror .image {
+    height: 180px;
+  }
+  .split-mirror .text {
+    font-size: 14px;
+  }
+
+  .bg-image {
+    height: 180px;
+  }
+  .bg-image .overlay-text {
+    font-size: 16px;
+    padding: 15px 25px;
+  }
+
+  .card {
+    max-width: 100%;
+    position: relative !important;
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.5s ease !important;
+  }
+  .card.active {
+    display: flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .centered-box {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 15px 20px;
+    font-size: 16px;
+    text-align: center;
+  }
+  .centered-box button {
+    font-size: 14px;
+    padding: 8px 20px;
+  }
+
+  /* Исправленная часть для ленты Мёбиуса: */
+  .mobius-slider-container {
+    max-width: 650px; /* Сделать ширину такой же, как у других блоков */
+    height: 180px;
+  }
+  .mobius-slider-item {
+    flex: 0 0 280px;
+    height: 180px;
+  }
+  .mobius-slider-item img {
+    width: 280px;
+    height: 180px;
+  }
+
+  nav.mobile a {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  /* Показываем стрелки на мобилке */
+  .cards-arrow {
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 20;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .cards-arrow:hover {
+    background: rgba(0,0,0,0.8);
+  }
+  .cards-arrow-left {
+    left: 10px;
+  }
+  .cards-arrow-right {
+    right: 10px;
+  }
+
+  /* --- Вот добавленный блок для центрирования всех .block --- */
+  .block {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 90vw !important;
+    text-align: center !important;
+  }
+
+  .block .text {
+    text-align: center !important;
+  }
+}
+
+/* На ПК отменяем прокрутку, чтобы не листались */
+@media (min-width: 769px) {
+  .cards-row {
+    overflow-x: visible !important;
+  }
+  .cards-arrow {
+    display: none; /* гарантируем, что стрелки на ПК не показываются */
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 карточки в ряд */
+    gap: 20px; /* отступ между ними */
+    max-width: 1200px;
+    margin: 0 auto;
+    height: auto; /* убираем фиксированную высоту */
+  }
+
+  .card {
+    background: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .card-title {
+    padding: 10px;
+    font-size: 16px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  PostcardWebSite
+</header>
+
+<main>
+  <section id="1">
+    <section class="block split-horizontal" id="Главная">
+      <div class="image">
+        <img src="https://i.pinimg.com/736x/7b/e5/0e/7be50e2c4918441636b055b854fc879f.jpg" alt="Стильные интерьеры" />
+      </div>
+      <div class="text">
+        <h2>Красота и гармония в каждом штрихе</h2>
+      </div>
+    </section>
+
+    <section class="block split-mirror" id="Контакты">
+      <div class="image">
+        <img src="https://static.tildacdn.com/tild6539-6563-4863-b137-336565313465/1657727596_73445116.jpg" alt="Современный дизайн" />
+      </div>
+      <div class="text">
+        <h2>Современный дизайн и функциональность</h2>
+        <p>Идеальное сочетание эстетики и удобства для вашего пространства.</p>
+      </div>
+    </section>
+
+    <section class="block bg-image" id="О нас">
+      <div class="overlay-text">
+        <h2>Искусство и вдохновение на фоне</h2>
+        <p>Каждый проект наполнен смыслом и уникальностью.</p>
+      </div>
+    </section>
+
+    <!-- Блок с карточками обернут в контейнер с кнопками -->
+    <section class="block cards-slider-container" style="position: relative;">
+      <button class="cards-arrow cards-arrow-left" aria-label="Листать влево">&lt;</button>
+
+      <div class="cards-row" tabindex="0">
+        <div class="card active">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=320&q=80" alt="Минималистичный одностраничный макет" />
+          </div>
+          <div class="card-title">Минималистичный одностраничный макет</div>
+        </div>
+        <div class="card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=320&q=80" alt="Современный шаблон с яркими акцентами" />
+          </div>
+          <div class="card-title">Современный шаблон с яркими акцентами</div>
+        </div>
+        <div class="card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=320&q=80" alt="Стиль Portfolio Web Exploration" />
+          </div>
+          <div class="card-title">Стиль Portfolio Web Exploration</div>
+        </div>
+      </div>
+
+      <button class="cards-arrow cards-arrow-right" aria-label="Листать вправо">&gt;</button>
+    </section>
+
+    <section class="mobius-slider-container" aria-label="Галерея проектов">
+      <div class="mobius-slider-track" id="sliderTrack">
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=320&q=80" alt="Проект 1" /></div>
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=320&q=80" alt="Проект 2" /></div>
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=320&q=80" alt="Проект 3" /></div>
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=320&q=80" alt="Проект 4" /></div>
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=320&q=80" alt="Проект 1" /></div>
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=320&q=80" alt="Проект 2" /></div>
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=320&q=80" alt="Проект 3" /></div>
+        <div class="mobius-slider-item"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=320&q=80" alt="Проект 4" /></div>
+      </div>
+    </section>
+
+    <section class="centered-box block">
+      <h2>Закажите эксклюзивный дизайн уже сегодня!</h2>
+      <button onclick="location.href='https://t.me/PostcardWebSite'">Связаться с нами</button>
+    </section>
+  </section>
+</main>
+
+<script>
+const desktopLinks = document.querySelectorAll('header nav.desktop a');
+const sections = document.querySelectorAll('main > section');
+
+function showSection(index) {
+  sections.forEach((sec, i) => {
+    sec.style.display = (i === index) ? 'block' : 'none';
+
+    if(i === index) {
+      const blocks = sec.querySelectorAll('.block');
+      blocks.forEach(block => block.classList.add('show'));
+    } else {
+      const blocks = sec.querySelectorAll('.block');
+      blocks.forEach(block => block.classList.remove('show'));
+    }
+  });
+
+  desktopLinks.forEach((link, i) => {
+    if(i === index) {
+      link.classList.add('active');
+      const activeLabel = document.getElementById('activeLabel');
+      if (activeLabel) activeLabel.textContent = link.textContent;
+    } else {
+      link.classList.remove('active');
+    }
+  });
+}
+
+function goToSectionByHash() {
+  const hash = window.location.hash || '#1';
+  let index = 0;
+  desktopLinks.forEach((link, i) => {
+    if(link.getAttribute('href') === hash) {
+      index = i;
+    }
+  });
+  showSection(index);
+}
+
+desktopLinks.forEach((link, i) => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    history.pushState(null, '', link.getAttribute('href'));
+    showSection(i);
+  });
+});
+
+window.addEventListener('hashchange', goToSectionByHash);
+window.addEventListener('load', goToSectionByHash);
+
+// Переключение карточек по стрелкам на мобилке с плавным переключением
+const leftBtn = document.querySelector('.cards-arrow-left');
+const rightBtn = document.querySelector('.cards-arrow-right');
+const cards = document.querySelectorAll('.cards-row .card');
+let activeIndex = 0;
+
+function updateActiveCard() {
+  cards.forEach((card, i) => {
+    if(i === activeIndex){
+      card.classList.add('active');
+      card.style.opacity = '1';
+      card.style.pointerEvents = 'auto';
+      card.style.transition = 'opacity 0.5s ease';
+    } else {
+      card.classList.remove('active');
+      card.style.opacity = '0';
+      card.style.pointerEvents = 'none';
+      card.style.transition = 'opacity 0.5s ease';
+    }
+  });
+}
+
+leftBtn.addEventListener('click', () => {
+  activeIndex = (activeIndex - 1 + cards.length) % cards.length;
+  updateActiveCard();
+});
+
+rightBtn.addEventListener('click', () => {
+  activeIndex = (activeIndex + 1) % cards.length;
+  updateActiveCard();
+});
+
+// Инициализация отображения первой карточки
+updateActiveCard();
+
+</script>
+</body>
+</html>
